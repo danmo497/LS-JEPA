@@ -1,0 +1,65 @@
+defaults:
+  - launcher: local
+  - data: pusht
+  - model: fast_multiscale_jepa
+  - _self_
+
+# Distinct run/checkpoint label from the original fast_multiscale_jepa.
+# Training objective and model are identical; only method.name differs.
+# Checkpoint paths:
+#   {dataset}/new_fast_multiscale_jepa/new_fast_multiscale_jepa_T5_s{seed}_lr{lr}_{stamp}
+# Override: python train.py --config-name=new_fast_multiscale_jepa ckpt.name=...
+output_model_name: new_fast_multiscale_jepa
+subdir: ${hydra:job.id}
+ckpt:
+  name: null
+method:
+  name: new_fast_multiscale_jepa
+
+num_workers: 6
+train_split: 0.9
+seed: 3072
+img_size: 224
+embed_dim: 192
+history_size: 3
+num_preds: 1
+
+trainer:
+  max_epochs: 10
+  devices: auto
+  accelerator: gpu
+  precision: bf16
+  gradient_clip_val: 1.0
+
+loader:
+  batch_size: 128
+  num_workers: ${num_workers}
+  persistent_workers: true
+  prefetch_factor: 3
+  pin_memory: true
+
+optimizer:
+  type: AdamW
+  lr: 1.0e-4
+  weight_decay: 1.0e-3
+
+data:
+  dataset:
+    num_steps: 8
+
+lsad:
+  enabled: true
+  horizon: 5
+  sliding_window: true
+
+loss:
+  short_prediction_weight: 1.0
+  short_action_weight: 10.0
+  long_prediction_weight: 1.0
+  long_action_weight: 2.0
+
+loss_curve:
+  output_subdir: loss_curves
+
+wandb:
+  enabled: false

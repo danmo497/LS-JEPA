@@ -1,0 +1,31 @@
+defaults:
+  - new_fast_multiscale_jepa
+  - _self_
+
+# Q1 ablation A4-style: drop long-horizon *state* prediction L_lp.
+# Keep L_sp + L_sa + L_la (and the same progressive curriculum on L_la).
+# Because curriculum multiplies by long_prediction_weight, setting it to 0
+# keeps λ_lp = 0 for all epochs.
+#
+# Train (same budget as full model: 10 epochs, seed 3072, lr 1e-4):
+#   python train.py --config-name=new_fast_multiscale_jepa_no_lp data=pusht
+#   python train.py --config-name=new_fast_multiscale_jepa_no_lp data=ogb
+#   python train.py --config-name=new_fast_multiscale_jepa_no_lp data=dmc
+#   python train.py --config-name=new_fast_multiscale_jepa_no_lp data=tworoom
+#
+# Or: bash scripts/run_train_no_lp_ablation.sh
+output_model_name: new_fast_multiscale_jepa_no_lp
+ckpt:
+  name: null
+method:
+  name: new_fast_multiscale_jepa_no_lp
+
+loss:
+  short_prediction_weight: 1.0
+  short_action_weight: 10.0
+  long_prediction_weight: 0.0
+  long_action_weight: 2.0
+
+# AutoDL memory-friendly default (override with loader.batch_size=...).
+loader:
+  batch_size: 98
