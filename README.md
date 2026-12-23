@@ -10,9 +10,6 @@
 
 Official implementation of **LS-JEPA**, an end-to-end latent world model that jointly learns forward and inverse dynamics across **Long- and Short-Term** temporal scales for **fast latent planning**.
 
-> **Authors**: Sihai Liu, Jiangliu Wang
-> **Affiliation**: Shenzhen Technology University, Shenzhen, China
-
 ---
 
 ## ✨ Overview
@@ -26,7 +23,7 @@ LS-JEPA combines one-step prediction with fixed-horizon autoregressive rollout, 
 - **98.92%** macro-average success on Push-T, OGBench-Cube, Reacher, and Two-Room, with only **11 ms** planning time per decision.
 - **98.05%** average success rate across the four LIBERO manipulation suites, with **0.03B** inference parameters and **8.6 ms** per action chunk.
 - **76.13%** average success rate under the seven distribution shifts of LIBERO-Plus (zero-shot).
-- Trained **from scratch** — no embodied pretraining required (10 epochs on LeWorldModel tasks, 45 epochs on LIBERO).
+- Trained without embodied pretraining (10 epochs on LeWorldModel tasks, 45 epochs on LIBERO).
 
 ---
 
@@ -92,6 +89,12 @@ LS-JEPA attains a **98.05%** average success rate across the four LIBERO suites 
 |:--------------:|:-------------:|:----------------:|
 | <img src="assets/videos/gif2_libero_spatial.gif" width="220"> | <img src="assets/videos/gif2_libero_object.gif" width="220"> | <img src="assets/videos/gif2_libero_10.gif" width="220"> |
 
+**LIBERO-10 successful rollouts** (three representative tasks):
+
+| Task 0 — Put both the alphabet soup & tomato sauce in the basket | Task 1 — Put both the cream cheese box & butter in the basket | Task 2 — Turn on the stove and put the moka pot on it |
+|:------:|:------:|:------:|
+| <img src="assets/videos/gif_libero10_task0.gif" width="220"> | <img src="assets/videos/gif_libero10_task1.gif" width="220"> | <img src="assets/videos/gif_libero10_task2.gif" width="220"> |
+
 ### LIBERO-Plus (Distribution Shift)
 
 Under the seven distribution shifts of LIBERO-Plus (zero-shot, trained on LIBERO), LS-JEPA achieves a **76.13%** average success rate:
@@ -114,13 +117,15 @@ Under the seven distribution shifts of LIBERO-Plus (zero-shot, trained on LIBERO
 
 **LIBERO-Plus rollout demonstrations** (successful rollouts under distribution shift):
 
-| Camera Viewpoint (Spatial) | Language Instruction (Object) | Camera Viewpoint (Goal) |
-|:--------------------------:|:-----------------------------:|:-----------------------:|
-| <img src="assets/videos/gif_plus_spatial_cam.gif" width="220"> | <img src="assets/videos/gif_plus_object_lang.gif" width="220"> | <img src="assets/videos/gif_plus_goal_cam.gif" width="220"> |
+| Category | LIBERO-Spatial | LIBERO-Object | LIBERO-Goal | LIBERO-10 (Long) |
+|:--------:|:--------------:|:-------------:|:-----------:|:----------------:|
+| **Camera Viewpoint** | <img src="assets/videos/gif_plus_spatial_cam.gif" width="160"> | <img src="assets/videos/gif_plus_object_cam.gif" width="160"> | <img src="assets/videos/gif_plus_goal_cam.gif" width="160"> | <img src="assets/videos/gif_plus_l10_cam.gif" width="160"> |
+| **Language Instruction** | <img src="assets/videos/gif_plus_spatial_lang.gif" width="160"> | <img src="assets/videos/gif_plus_object_lang.gif" width="160"> | <img src="assets/videos/gif_plus_goal_lang.gif" width="160"> | <img src="assets/videos/gif_plus_l10_lang.gif" width="160"> |
+| **Light Condition** | <img src="assets/videos/gif_plus_spatial_light.gif" width="160"> | <img src="assets/videos/gif_plus_object_light.gif" width="160"> | <img src="assets/videos/gif_plus_goal_light.gif" width="160"> | <img src="assets/videos/gif_plus_l10_light.gif" width="160"> |
 
-| Language Instruction (Long) | Light Condition (Goal) |
-|:---------------------------:|:----------------------:|
-| <img src="assets/videos/gif_plus_l10_lang.gif" width="220"> | <img src="assets/videos/gif_plus_goal_light.gif" width="220"> |
+### RobotWin
+
+### Real Robot
 
 ---
 
@@ -128,8 +133,8 @@ Under the seven distribution shifts of LIBERO-Plus (zero-shot, trained on LIBERO
 
 | Property | Value |
 |:---------|:------|
-| Training (LeWorldModel tasks) | 10 epochs, from scratch (no embodied pretraining) |
-| Training (LIBERO suites) | 45 epochs, from scratch (no embodied pretraining) |
+| Training (LeWorldModel tasks) | 10 epochs |
+| Training (LIBERO suites) | 45 epochs |
 | Inference parameters | 0.03B |
 | Planning time (four tasks) | **11 ms** per decision (TTR, zero sampling) |
 | Action-chunk latency (LIBERO) | **8.6 ms** per chunk on RTX 4090 |
@@ -148,14 +153,3 @@ If you find this work useful, please cite:
   year={2026}
 }
 ```
-
----
-
-## 🗓️ Status
-
-- [x] Paper (arXiv submission)
-- [ ] Release training and evaluation code
-- [ ] Release pretrained checkpoints
-- [ ] Add environment setup instructions
-
-**Code and pretrained checkpoints will be released soon. Stay tuned.**
