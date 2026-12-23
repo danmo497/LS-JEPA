@@ -6,8 +6,6 @@
   <a href="https://github.com/danmo497/LS-JEPA"><img src="https://img.shields.io/badge/GitHub-LS--JEPA-blue.svg?style=flat-square" alt="GitHub"></a>
 </p>
 
-**Code is coming soon.**
-
 Official implementation of **LS-JEPA**, an end-to-end latent world model that jointly learns forward and inverse dynamics across **Long- and Short-Term** temporal scales for **fast latent planning**.
 
 ---
