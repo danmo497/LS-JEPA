@@ -26,7 +26,7 @@ LS-JEPA combines one-step prediction with fixed-horizon autoregressive rollout, 
 - **98.92%** macro-average success on Push-T, OGBench-Cube, Reacher, and Two-Room, with only **11 ms** planning time per decision.
 - **98.05%** average success rate across the four LIBERO manipulation suites, with **0.03B** inference parameters and **8.6 ms** per action chunk.
 - **76.13%** average success rate under the seven distribution shifts of LIBERO-Plus (zero-shot).
-- Trained for **10 epochs** from scratch — no embodied pretraining required.
+- Trained **from scratch** — no embodied pretraining required (10 epochs on LeWorldModel tasks, 45 epochs on LIBERO).
 
 ---
 
@@ -57,7 +57,7 @@ LS-JEPA achieves state-of-the-art results on all four visual control benchmarks 
   </table>
 </div>
 
-**Rollout demonstrations** (green frames mark successful endpoints):
+**Rollout demonstrations**:
 
 | Push-T | OGBench-Cube | Reacher | Two-Room |
 |:------:|:------------:|:-------:|:--------:|
@@ -69,11 +69,22 @@ LS-JEPA attains a **98.05%** average success rate across the four LIBERO suites 
 
 | Method | Params | Latency (ms) | Spatial | Object | Goal | Long | **Avg.** |
 |:-------|:------:|:------------:|:-------:|:------:|:----:|:----:|:--------:|
-| $\pi$0.5 | 3.3B | 485 | 98.8 | 98.2 | 98.0 | 92.4 | 96.9 |
-| OpenVLA-OFT | 7B | 112 | 97.6 | 98.4 | 97.9 | 94.5 | 97.1 |
-| VLA-JEPA | — | — | 96.2 | 99.6 | 97.2 | 95.8 | 97.2 |
+| LingBot-VA | ~5B | — | 98.5 | 99.6 | 97.2 | 98.5 | 98.5 |
+| Joint-WAM | 6B | — | 99.6 | 99.4 | 98.2 | 96.8 | 98.5 |
 | Faster-WAM | ~5B | 66.5 | 99.6 | 99.8 | 98.2 | 98.2 | 99.0 |
-| **LS-JEPA (Ours)** | **0.03B** | **8.6** | **99.6** | 98.2 | 97.4 | 97.0 | **98.05** |
+| X-VLA | 0.9B | — | 98.2 | 98.6 | 97.8 | 97.6 | 98.1 |
+| Motus | — | — | 96.8 | 99.8 | 96.6 | 97.6 | 97.7 |
+| Fast-WAM | 6B | 190 | 98.2 | 100.0 | 97.0 | 95.2 | 97.6 |
+| VLA-JEPA | — | — | 96.2 | 99.6 | 97.2 | 95.8 | 97.2 |
+| OpenVLA-OFT | 7B | 112 | 97.6 | 98.4 | 97.9 | 94.5 | 97.1 |
+| $\pi$0.5 | 3.3B | 485 | 98.8 | 98.2 | 98.0 | 92.4 | 96.9 |
+| UniVLA | ~7B | — | 96.5 | 96.8 | 95.6 | 92.0 | 95.2 |
+| $\pi$0 | 3.3B | — | 96.8 | 98.8 | 95.8 | 85.2 | 94.2 |
+| SmolVLA | 0.45B | 245 | 90.0 | 96.0 | 92.0 | 71.0 | 87.3 |
+| WorldVLA | 7B | — | 87.6 | 96.2 | 83.4 | 60.0 | 81.8 |
+| OpenVLA | 7B | 240 | 84.7 | 88.4 | 79.2 | 53.7 | 76.5 |
+| Octo-Base | 93M | — | 78.9 | 85.7 | 84.6 | 51.1 | 75.1 |
+| **LS-JEPA (Ours)** | **0.03B** | **8.6** | **99.6** | **98.2** | **97.4** | **97.0** | **98.05** |
 
 **LIBERO rollout demonstrations:**
 
@@ -91,7 +102,25 @@ Under the seven distribution shifts of LIBERO-Plus (zero-shot, trained on LIBERO
 | VLA-JEPA | 63.3 | 67.1 | 85.4 | 95.6 | 93.6 | 66.3 | 85.1 | 79.5 |
 | Faster-WAM | 53.8 | 71.6 | 94.7 | 96.3 | 61.3 | 63.6 | 79.1 | 73.6 |
 | OpenVLA-OFT | 56.4 | 31.9 | 79.5 | 88.7 | 93.3 | 75.8 | 74.2 | 69.6 |
-| **LS-JEPA (Ours)** | **79.4** | 69.7 | **97.3** | 88.1 | 54.0 | 68.6 | 72.5 | **76.13** |
+| Joint-WAM | 37.5 | 64.5 | 93.0 | 95.0 | 55.9 | 47.3 | 79.6 | 66.3 |
+| $\pi$0-Fast | 65.1 | 21.6 | 61.0 | 73.2 | 73.2 | 74.4 | 68.8 | 61.6 |
+| $\pi$0 | 13.8 | 6.0 | 58.8 | 85.0 | 81.4 | 79.0 | 68.9 | 53.6 |
+| Fast-WAM | 18.8 | 45.7 | 70.1 | 83.2 | 45.7 | 29.8 | 62.7 | 49.1 |
+| UniVLA | 1.8 | 46.2 | 69.6 | 69.0 | 81.0 | 21.2 | 31.9 | 42.9 |
+| NORA | 2.2 | 37.0 | 65.1 | 45.7 | 58.6 | 12.8 | 62.1 | 39.0 |
+| WorldVLA | 0.1 | 27.9 | 41.6 | 43.7 | 17.1 | 10.9 | 38.0 | 25.0 |
+| OpenVLA | 0.8 | 3.5 | 23.0 | 8.1 | 34.8 | 15.2 | 28.5 | 15.6 |
+| **LS-JEPA (Ours)** | **79.4** | **69.7** | **97.3** | **88.1** | **54.0** | **68.6** | **72.5** | **76.13** |
+
+**LIBERO-Plus rollout demonstrations** (successful rollouts under distribution shift):
+
+| Camera Viewpoint (Spatial) | Language Instruction (Object) | Camera Viewpoint (Goal) |
+|:--------------------------:|:-----------------------------:|:-----------------------:|
+| <img src="assets/videos/gif_plus_spatial_cam.gif" width="220"> | <img src="assets/videos/gif_plus_object_lang.gif" width="220"> | <img src="assets/videos/gif_plus_goal_cam.gif" width="220"> |
+
+| Language Instruction (Long) | Light Condition (Goal) |
+|:---------------------------:|:----------------------:|
+| <img src="assets/videos/gif_plus_l10_lang.gif" width="220"> | <img src="assets/videos/gif_plus_goal_light.gif" width="220"> |
 
 ---
 
@@ -99,7 +128,8 @@ Under the seven distribution shifts of LIBERO-Plus (zero-shot, trained on LIBERO
 
 | Property | Value |
 |:---------|:------|
-| Training | 10 epochs, from scratch (no embodied pretraining) |
+| Training (LeWorldModel tasks) | 10 epochs, from scratch (no embodied pretraining) |
+| Training (LIBERO suites) | 45 epochs, from scratch (no embodied pretraining) |
 | Inference parameters | 0.03B |
 | Planning time (four tasks) | **11 ms** per decision (TTR, zero sampling) |
 | Action-chunk latency (LIBERO) | **8.6 ms** per chunk on RTX 4090 |
