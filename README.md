@@ -1,10 +1,12 @@
 # LS-JEPA: Learning Long Short-Term Dynamics for Fast Latent Planning
 
 <p align="center">
-  <a href="https://arxiv.org/abs/XXXX.XXXXX"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg?style=flat-square" alt="arXiv"></a>
+  <a href="https://arxiv.org/abs/2612.40732"><img src="https://img.shields.io/badge/arXiv-2612.40732-b31b1b.svg?style=flat-square" alt="arXiv"></a>
   <a href="#citation"><img src="https://img.shields.io/badge/License-TBD-lightgrey.svg?style=flat-square" alt="License"></a>
   <a href="https://github.com/danmo497/LS-JEPA"><img src="https://img.shields.io/badge/GitHub-LS--JEPA-blue.svg?style=flat-square" alt="GitHub"></a>
 </p>
+
+**📄 Paper:** [LS-JEPA: Learning Long Short-Term Dynamics for Fast Latent Planning](https://arxiv.org/abs/2612.40732) · [PDF](https://arxiv.org/pdf/2612.40732)
 
 Official implementation of **LS-JEPA**, an end-to-end latent world model that jointly learns forward and inverse dynamics across **Long- and Short-Term** temporal scales for **fast latent planning**.
 
@@ -145,9 +147,14 @@ Under the seven distribution shifts of LIBERO-Plus (zero-shot, trained on LIBERO
 If you find this work useful, please cite:
 
 ```bibtex
-@article{lsjepa,
+@article{liu2026lsjepa,
   title={LS-JEPA: Learning Long Short-Term Dynamics for Fast Latent Planning},
   author={Liu, Sihai and Wang, Jiangliu},
-  year={2026}
+  journal={arXiv preprint arXiv:2612.40732},
+  year={2026},
+  eprint={2612.40732},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2612.40732}
 }
 ```
