@@ -18,7 +18,7 @@
 </div>
 
 <p align="center">
-  <img src="assets/brand/hero.png" width="100%" alt="LS-JEPA: long-horizon planning at latent speed — 0.03B parameters, 8.6 ms per action chunk, 97.0% on LIBERO-Long, 98.05% LIBERO average">
+  <img src="assets/brand/hero-banner.png" width="100%" alt="LS-JEPA: long-horizon planning at latent speed — 0.03B parameters, 8.6 ms per action chunk, 97.0% on LIBERO-Long, 98.05% LIBERO average">
 </p>
 
 **📄 Paper:** [LS-JEPA: Learning Long Short-Term Dynamics for Fast Latent Planning](https://arxiv.org/abs/2612.40732) · [PDF](https://arxiv.org/pdf/2612.40732)
