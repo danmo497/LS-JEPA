@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.40732"><img src="https://img.shields.io/badge/arXiv-2612.40732-b31b1b.svg?style=flat-square" alt="arXiv"></a>
-  <a href="#citation"><img src="https://img.shields.io/badge/License-TBD-lightgrey.svg?style=flat-square" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg?style=flat-square" alt="License"></a>
   <a href="https://github.com/danmo497/LS-JEPA"><img src="https://img.shields.io/badge/GitHub-LS--JEPA-blue.svg?style=flat-square" alt="GitHub"></a>
 </p>
 
@@ -243,3 +243,9 @@ If you find this work useful, please cite:
   url={https://arxiv.org/abs/2612.40732}
 }
 ```
+
+---
+
+## 📄 License
+
+Released under the [MIT License](LICENSE) © 2026 LS-JEPA Authors. The pre-trained checkpoint [`ckpt_lsjepa_e45.pt`](https://github.com/danmo497/LS-JEPA/releases/tag/weights-v1) is distributed under the same license.

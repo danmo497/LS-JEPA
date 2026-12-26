@@ -198,3 +198,9 @@ LIBERO-Plus 分布偏移评测使用 `eval_plus_lsjepa.py`（`--plan` / `--worke
 | `lambda_lsad=0.25` | `model.lsjepa` | LSAD 逆动力学损失权重 |
 
 复现 98.05% 时务必保持上述开关开启。
+
+---
+
+## 九、许可证
+
+本仓库代码与发布的预训练权重 [`ckpt_lsjepa_e45.pt`](https://github.com/danmo497/LS-JEPA/releases/tag/weights-v1) 均采用 [MIT License](../LICENSE)（© 2026 LS-JEPA Authors）。
