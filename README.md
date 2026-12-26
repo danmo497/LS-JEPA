@@ -27,6 +27,52 @@ LS-JEPA combines one-step prediction with fixed-horizon autoregressive rollout, 
 
 ---
 
+## 🛠️ Quick Start
+
+**Requirements.** Python ≥ 3.10 and the packages in [`requirements.txt`](requirements.txt) (`torch`, `torchvision`, `numpy`, `omegaconf`, `h5py`, `einops`, `tqdm`, `imageio`, `opencv-python`). Evaluation additionally requires [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) and `robosuite`. A detailed Chinese guide covering the architecture, losses and usage is available in [`docs/README_zh.md`](docs/README_zh.md).
+
+**1. Download the checkpoint.** `ckpt_lsjepa_e45.pt` (624,503,200 bytes / ≈ 595.6 MiB) is hosted as a GitHub Release asset instead of a tracked git file, because GitHub rejects blobs larger than 100 MB:
+
+```bash
+mkdir -p weights
+curl -L -o weights/ckpt_lsjepa_e45.pt \
+  https://github.com/danmo497/LS-JEPA/releases/download/weights-v1/ckpt_lsjepa_e45.pt
+```
+
+SHA-256: `5f6000f7eecbdb83330762bcef6209a3054690f4fae766c3955570ccf502739f`
+
+**2. Evaluate on LIBERO.** Point `LIBERO_HOME` to your LIBERO checkout:
+
+```bash
+export LIBERO_HOME=/path/to/LIBERO
+python eval_lsjepa.py \
+  --config configs/lsjepa.yaml \
+  --checkpoint weights/ckpt_lsjepa_e45.pt \
+  --task_suite libero_10
+```
+
+`--task_suite` accepts `libero_spatial`, `libero_object`, `libero_goal` and `libero_10`. `eval_routed_lsjepa.py` supports task-conditioned routed / ensembled evaluation, and `eval_plus_lsjepa.py` runs the LIBERO-Plus distribution-shift evaluation.
+
+**3. Train from scratch.** Convert LIBERO to 224×224 HDF5, set `dataset.dataset_dirs` in [`configs/lsjepa.yaml`](configs/lsjepa.yaml) to your local paths, then run:
+
+```bash
+python train_lsjepa.py --config configs/lsjepa.yaml --save_dir ./checkpoints --run_name lsjepa
+```
+
+**Repository layout**
+
+```
+├── train_lsjepa.py, eval_lsjepa.py, eval_plus_lsjepa.py, eval_routed_lsjepa.py
+├── models/        # LSJEPAPolicy, vision encoders, LS-JEPA branch, LSAD decoder
+├── configs/       # lsjepa.yaml (98.05% main configuration) + normalization statistics
+├── dataloader/    # LIBERO HDF5 dataset and collate utilities
+├── utils/         # preprocessing, training helpers, LIBERO env wrapper, video utils
+├── docs/          # README_zh.md (detailed Chinese documentation)
+└── weights/       # git-ignored; put the downloaded checkpoint here
+```
+
+---
+
 ## 📊 Benchmark Results
 
 ### Four Low-Dimensional Control Tasks
