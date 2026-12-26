@@ -1,0 +1,13 @@
+# Core dependencies (versions follow the environment used for the reported results)
+torch
+torchvision
+numpy
+omegaconf
+h5py
+einops
+tqdm
+imageio
+opencv-python
+
+# Evaluation additionally requires LIBERO (installed from source) and its dependency robosuite:
+# https://github.com/Lifelong-Robot-Learning/LIBERO

@@ -1,0 +1,18 @@
+# Model weights (download from GitHub Releases: https://github.com/danmo497/LS-JEPA/releases/tag/weights-v1)
+weights/*.pt
+weights/*.pth
+
+# Training / evaluation outputs
+checkpoints/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
