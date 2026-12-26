@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark-v2.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/brand/logo-light-v2.png">
-    <img src="assets/brand/logo-light-v2.png" width="640" alt="LS-JEPA logo">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark-v3.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/brand/logo-light-v3.png">
+    <img src="assets/brand/logo-light-v3.png" width="640" alt="LS-JEPA logo">
   </picture>
 
   <h1>LS-JEPA: Learning Long Short-Term Dynamics for Fast Latent Planning</h1>
@@ -18,7 +18,7 @@
 </div>
 
 <p align="center">
-  <img src="assets/brand/hero-banner-v2.png" width="100%" alt="LS-JEPA: long-horizon planning at latent speed — 0.03B parameters, 8.6 ms per action chunk, 97.0% on LIBERO-Long, 98.05% LIBERO average">
+  <img src="assets/brand/hero-banner-v3.png" width="100%" alt="LS-JEPA: long-horizon planning at latent speed — 0.03B parameters, 8.6 ms per action chunk, 97.0% on LIBERO-Long, 98.05% LIBERO average">
 </p>
 
 **📄 Paper:** [LS-JEPA: Learning Long Short-Term Dynamics for Fast Latent Planning](https://arxiv.org/abs/2612.40732) · [PDF](https://arxiv.org/pdf/2612.40732)
