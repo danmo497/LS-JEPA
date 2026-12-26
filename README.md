@@ -123,6 +123,47 @@ Under the seven distribution shifts of LIBERO-Plus (zero-shot, trained on LIBERO
 | **Language Instruction** | <img src="assets/videos/gif_plus_spatial_lang.gif" width="160"> | <img src="assets/videos/gif_plus_object_lang.gif" width="160"> | <img src="assets/videos/gif_plus_goal_lang.gif" width="160"> | <img src="assets/videos/gif_plus_l10_lang.gif" width="160"> |
 | **Light Condition** | <img src="assets/videos/gif_plus_spatial_light.gif" width="160"> | <img src="assets/videos/gif_plus_object_light.gif" width="160"> | <img src="assets/videos/gif_plus_goal_light.gif" width="160"> | <img src="assets/videos/gif_plus_l10_light.gif" width="160"> |
 
+### LIBERO-10 (Long) Success-Rate Comparison
+
+The table below collects reported **LIBERO-10 (Long)** success rates of 25 VLA / world-action-model (WAM) baselines, sorted in descending order together with parameter count and inference latency. LS-JEPA reaches **97.0%** with only **0.03B** inference parameters and **8.6 ms** per action chunk.
+
+| Rank | Method | Type | Params | LIBERO-10 Success | Latency (ms/chunk) |
+|:---:|:-------|:----:|:------:|:-----------------:|:------------------:|
+| 1 | LingBot-VA | WAM | 5.5B | 98.5% | 4,482 |
+| 2 | X-VLA | VLA | 0.9B | 97.6% | 199–211** |
+| 2 | Motus | WAM | 8–8.7B | 97.6% | 3,231 |
+| 2 | Cosmos Policy | WAM | 2–2.1B | 97.6% | 1,413 |
+| **3** | **LS-JEPA (Ours)** | **JEPA** | **0.03B** | **97.0%** | **8.6** |
+| 3 | ACoT-VLA | VLA | 3.8B | 97.0% | 112** |
+| 3 | LaWAM | WAM | 2.3B | 97.0% | 187 |
+| 3 | CoLa-WAM-B | WAM | 0.5B | 97.0% | 16.5 |
+| 4 | $\pi$0.5 + JEPA Objective | WAM / Hybrid | 3B | 96.4% | 78 |
+| 5 | SpikingWAM | WAM | 0.077B | 95.8% | 4.4*** |
+| 6 | TurboVLA | VLA | 0.2B | 95.2% | n/r |
+| 6 | Fast-WAM | WAM | 6–6.7B | 95.2% | 486 |
+| 7 | JEPA-WAM | WAM | 0.5B | 94.6% | 76 |
+| 8 | OpenVLA-OFT | VLA | 7–7.7B | 94.5% | 99 |
+| 9 | GR00T-N1.6 | VLA | 3.3B | 94.4% | 259 |
+| 10 | LiLa-WAM | WAM | 0.5B | 94.2% | 85 |
+| 11 | ResVLA | VLA | 2B | 92.8% | 62 |
+| 12 | $\pi$0.5 | VLA | 3.4–3.5B | 92.4% | 220 |
+| 13 | Evo-1 | VLA | 0.77B | 92.3% | n/r |
+| 14 | F1 | WAM | 4B | 91.3% | 399 |
+| 15 | $\pi$0 | VLA | 3.2–3.5B | 85.2% / 88.4%* | 220 |
+| 16 | $\pi$0-FAST | VLA | 3.3B | 60.2% | 353 |
+| 17 | OpenVLA | VLA | 7.5B | 53.7% | 240 |
+| — | OpenWAM-α | WAM | 6B | — | 170 |
+| — | Being-H0.7 | WAM | 3B | — | n/r |
+
+<sub>
+
+- **Ranking.** Ranks are dense: methods with the same success rate share a rank and subsequent ranks are not skipped (23 methods with reported numbers → 17 ranks). LS-JEPA is tied for **3rd** at 97.0% together with ACoT-VLA, LaWAM and CoLa-WAM-B; the top rank is held by LingBot-VA (98.5%), followed by three methods at 97.6%.
+- **Latency.** Values are milliseconds per action chunk as reported by the respective sources. Hardware, batch size and chunk length differ across methods, so latency should be read as indicative rather than a strictly controlled comparison; LS-JEPA's 8.6 ms is measured on a single RTX 4090. Numbers in this column may differ from the `Latency (ms)` column of the LIBERO Manipulation Suites table above, which was collected separately.
+- **Missing entries.** OpenWAM-α and Being-H0.7 have no verifiable LIBERO-10 (Long) number in the same comparison table; they are listed for completeness and excluded from the ranking. `n/r` = not reported.
+- **Qualifiers** (`*`, `**`, `***`) are annotations carried over from the source comparison table (e.g., latency ranges); refer to the corresponding papers for exact measurement conditions.
+
+</sub>
+
 ### RobotWin
 
 ### Real Robot
