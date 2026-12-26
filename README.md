@@ -7,7 +7,7 @@
 
   <h1>LS-JEPA: Learning Long Short-Term Dynamics for Fast Latent Planning</h1>
 
-  <p><strong>Long-horizon rollout, one-step correction — a 0.03B latent world model at 8.6 ms per action chunk.</strong></p>
+  <p><strong>Long-horizon planning at latent speed — a 0.03B latent world model at 8.6 ms per action chunk.</strong></p>
 
   <p>
     <a href="https://arxiv.org/abs/2612.40732"><img src="https://img.shields.io/badge/arXiv-2612.40732-b31b1b.svg?style=flat-square" alt="arXiv"></a>
@@ -18,7 +18,7 @@
 </div>
 
 <p align="center">
-  <img src="assets/brand/hero.png" width="100%" alt="LS-JEPA: long-horizon rollout, one-step correction — 0.03B parameters, 8.6 ms per action chunk, 97.0% on LIBERO-Long, 98.05% LIBERO average">
+  <img src="assets/brand/hero.png" width="100%" alt="LS-JEPA: long-horizon planning at latent speed — 0.03B parameters, 8.6 ms per action chunk, 97.0% on LIBERO-Long, 98.05% LIBERO average">
 </p>
 
 **📄 Paper:** [LS-JEPA: Learning Long Short-Term Dynamics for Fast Latent Planning](https://arxiv.org/abs/2612.40732) · [PDF](https://arxiv.org/pdf/2612.40732)
