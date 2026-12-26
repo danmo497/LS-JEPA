@@ -129,14 +129,14 @@ The table below collects reported **LIBERO-10 (Long)** success rates of 25 VLA /
 
 | Rank | Method | Type | Params | LIBERO-10 Success | Latency (ms/chunk) |
 |:---:|:-------|:----:|:------:|:-----------------:|:------------------:|
-| 1 | LingBot-VA | WAM | 5.5B | 98.5% | 4,482 |
-| 2 | X-VLA | VLA | 0.9B | 97.6% | 199–211** |
-| 2 | Motus | WAM | 8–8.7B | 97.6% | 3,231 |
-| 2 | Cosmos Policy | WAM | 2–2.1B | 97.6% | 1,413 |
-| **3** | **LS-JEPA (Ours)** | **JEPA** | **0.03B** | **97.0%** | **8.6** |
-| 3 | ACoT-VLA | VLA | 3.8B | 97.0% | 112** |
-| 3 | LaWAM | WAM | 2.3B | 97.0% | 187 |
-| 3 | CoLa-WAM-B | WAM | 0.5B | 97.0% | 16.5 |
+| 1 | 🏆 LingBot-VA | WAM | 5.5B | 98.5% | 4,482 |
+| 2 | 🥈 X-VLA | VLA | 0.9B | 97.6% | 199–211** |
+| 2 | 🥈 Motus | WAM | 8–8.7B | 97.6% | 3,231 |
+| 2 | 🥈 Cosmos Policy | WAM | 2–2.1B | 97.6% | 1,413 |
+| **3** | 🥉 **LS-JEPA (Ours)** | **JEPA** | **0.03B** | **97.0%** | **8.6** |
+| 3 | 🥉 ACoT-VLA | VLA | 3.8B | 97.0% | 112** |
+| 3 | 🥉 LaWAM | WAM | 2.3B | 97.0% | 187 |
+| 3 | 🥉 CoLa-WAM-B | WAM | 0.5B | 97.0% | 16.5 |
 | 4 | π₀.₅ + JEPA Objective | WAM / Hybrid | 3B | 96.4% | 78 |
 | 5 | SpikingWAM | WAM | 0.077B | 95.8% | 4.4*** |
 | 6 | TurboVLA | VLA | 0.2B | 95.2% | n/r |
@@ -157,7 +157,7 @@ The table below collects reported **LIBERO-10 (Long)** success rates of 25 VLA /
 
 **Notes**
 
-- **Ranking.** Ranks are dense: methods with the same success rate share a rank and subsequent ranks are not skipped (23 methods with reported numbers → 17 ranks). LS-JEPA is tied for **3rd** at 97.0% together with ACoT-VLA, LaWAM and CoLa-WAM-B; the top rank is held by LingBot-VA (98.5%), followed by three methods at 97.6%.
+- **Ranking.** Ranks are dense: methods with the same success rate share a rank and subsequent ranks are not skipped (23 methods with reported numbers → 17 ranks). LS-JEPA is tied for **3rd** at 97.0% together with ACoT-VLA, LaWAM and CoLa-WAM-B; the top rank is held by LingBot-VA (98.5%), followed by three methods at 97.6%. The top three tiers are marked with 🏆 (rank 1), 🥈 (rank 2) and 🥉 (rank 3) beside the method name.
 - **Latency.** Values are milliseconds per action chunk as reported by the respective sources. Hardware, batch size and chunk length differ across methods, so latency should be read as indicative rather than a strictly controlled comparison; LS-JEPA's 8.6 ms is measured on a single RTX 4090. Numbers in this column may differ from the `Latency (ms)` column of the LIBERO Manipulation Suites table above, which was collected separately.
 - **Missing entries.** OpenWAM-α and Being-H0.7 have no verifiable LIBERO-10 (Long) number in the same comparison table; they are listed for completeness and excluded from the ranking. `n/r` = not reported.
 - **Qualifiers** (`*`, `**`, `***`) are annotations carried over from the source comparison table (e.g., latency ranges); refer to the corresponding papers for exact measurement conditions.
